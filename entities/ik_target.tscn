@@ -21,7 +21,9 @@ script = ExtResource("1_vmwe1")
 [node name="RayCast3D" type="RayCast3D" parent="." unique_id=1425456654]
 
 [node name="DebugRoot" type="MeshInstance3D" parent="." unique_id=647669075]
+visible = false
 mesh = SubResource("SphereMesh_mvebr")
 
 [node name="DebugTarget" type="MeshInstance3D" parent="." unique_id=1772887642]
+visible = false
 mesh = SubResource("SphereMesh_vmwe1")

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dduos7wcfd7b8" path="res://entities/crab.gd" id="1_iievt"]
 [ext_resource type="Texture2D" uid="uid://c5ag7sc2i0ce8" path="res://assets/crab_robot_0.png" id="1_n8d3p"]
 [ext_resource type="PackedScene" uid="uid://nft5427s22tn" path="res://entities/ik_target.tscn" id="3_o0pgy"]
+[ext_resource type="Script" uid="uid://d0sim1c8b4r2o" path="res://entities/camera_pivot.gd" id="4_mvebr"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0l4eu"]
 resource_name = "Palette05"
@@ -1011,12 +1012,17 @@ script = ExtResource("1_iievt")
 
 [node name="RootNode" type="Node3D" parent="." unique_id=2033871770]
 
+[node name="CameraPivot" type="Node3D" parent="RootNode" unique_id=1015663703]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0)
+script = ExtResource("4_mvebr")
+
+[node name="Camera3D" type="Camera3D" parent="RootNode/CameraPivot" unique_id=68057560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 2)
+
 [node name="MaintenanceDrone" type="Node3D" parent="RootNode" unique_id=1879699276]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
 
-[node name="Object_19" type="Node3D" parent="RootNode/MaintenanceDrone" unique_id=691687913]
-
-[node name="Skeleton3D" type="Skeleton3D" parent="RootNode/MaintenanceDrone/Object_19" unique_id=122179241]
+[node name="Skeleton3D" type="Skeleton3D" parent="RootNode/MaintenanceDrone" unique_id=122179241]
 bones/0/name = "_rootJoint"
 bones/0/parent = -1
 bones/0/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -1438,235 +1444,235 @@ bones/59/position = Vector3(0, 0.09487386, -2.7755576e-17)
 bones/59/rotation = Quaternion(-1.2924697e-26, -2.1684043e-19, -3.3087225e-24, 1)
 bones/59/scale = Vector3(0, 0, 1)
 
-[node name="BackLowerLeg_L_03" type="BoneAttachment3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D" unique_id=882387551]
+[node name="BackLowerLeg_L_03" type="BoneAttachment3D" parent="RootNode/MaintenanceDrone/Skeleton3D" unique_id=882387551]
 transform = Transform3D(-0.89270055, -0.13816532, 0.4289484, -0.421162, -0.08287954, -0.90319073, 0.16034098, -0.9869348, 0.015796669, -0.4183514, -0.16177368, 0.306156)
 bone_name = "BackLowerLeg.L_03"
 bone_idx = 3
 
-[node name="BackLowerLegsLeft" type="Node3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D/BackLowerLeg_L_03" unique_id=1773753419]
+[node name="BackLowerLegsLeft" type="Node3D" parent="RootNode/MaintenanceDrone/Skeleton3D/BackLowerLeg_L_03" unique_id=1773753419]
 transform = Transform3D(-0.95482117, -0.29615906, 0.024634494, -0.024366193, -0.0045974264, -0.9996928, 0.29618132, -0.95512754, -0.0028265486, -0.0015202463, 0.0071596503, 0.0013159867)
 
-[node name="BackLowerLegsLeft_Palette05_0" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D/BackLowerLeg_L_03/BackLowerLegsLeft" unique_id=2118035027]
+[node name="BackLowerLegsLeft_Palette05_0" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Skeleton3D/BackLowerLeg_L_03/BackLowerLegsLeft" unique_id=2118035027]
 mesh = SubResource("ArrayMesh_ywj6a")
 
-[node name="BackUpperLeg_L_02" type="BoneAttachment3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D" unique_id=1860463576]
+[node name="BackUpperLeg_L_02" type="BoneAttachment3D" parent="RootNode/MaintenanceDrone/Skeleton3D" unique_id=1860463576]
 transform = Transform3D(0.40085036, -0.8657997, 0.2995167, 0.033290807, -0.31295067, -0.9491858, 0.9155385, 0.39045274, -0.09662314, -0.22906627, -0.09335499, 0.22079349)
 bone_name = "BackUpperLeg.L_02"
 bone_idx = 2
 
-[node name="BackUpperLegsLeft" type="Node3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D/BackUpperLeg_L_02" unique_id=668079949]
+[node name="BackUpperLegsLeft" type="Node3D" parent="RootNode/MaintenanceDrone/Skeleton3D/BackUpperLeg_L_02" unique_id=668079949]
 transform = Transform3D(0.47221658, 0.0005859206, 0.88148236, -0.86738616, -0.17781328, 0.4647834, 0.15701161, -0.9840639, -0.08345817, -0.0033724904, 0.006793499, 0.0010540113)
 
-[node name="BackUpperLegsLeft_Palette05_0" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D/BackUpperLeg_L_02/BackUpperLegsLeft" unique_id=56080750]
+[node name="BackUpperLegsLeft_Palette05_0" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Skeleton3D/BackUpperLeg_L_02/BackUpperLegsLeft" unique_id=56080750]
 mesh = SubResource("ArrayMesh_iiet5")
 
-[node name="FrontLowerLeg_L_05" type="BoneAttachment3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D" unique_id=1447991495]
+[node name="FrontLowerLeg_L_05" type="BoneAttachment3D" parent="RootNode/MaintenanceDrone/Skeleton3D" unique_id=1447991495]
 transform = Transform3D(-0.9758365, -0.18458062, 0.116935074, -0.14081717, 0.12204769, -0.98248386, 0.16707599, -0.9752096, -0.1450907, -0.41936052, 0.12905821, 0.3025191)
 bone_name = "FrontLowerLeg.L_05"
 bone_idx = 6
 
-[node name="FrontLowerLegsLeft" type="Node3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D/FrontLowerLeg_L_05" unique_id=201288073]
+[node name="FrontLowerLegsLeft" type="Node3D" parent="RootNode/MaintenanceDrone/Skeleton3D/FrontLowerLeg_L_05" unique_id=201288073]
 transform = Transform3D(-0.9548828, -0.29616043, 0.022093095, -0.024435734, 0.0042104125, -0.9996928, 0.29597634, -0.9551291, -0.011257348, 0.002216041, 0.0066899955, 0.0022543222)
 
-[node name="FrontLowerLegsLeft_Palette05_0" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D/FrontLowerLeg_L_05/FrontLowerLegsLeft" unique_id=1883846101]
+[node name="FrontLowerLegsLeft_Palette05_0" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Skeleton3D/FrontLowerLeg_L_05/FrontLowerLegsLeft" unique_id=1883846101]
 mesh = SubResource("ArrayMesh_gc1yy")
 
-[node name="FrontUpperLeg_L_04" type="BoneAttachment3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D" unique_id=1338838789]
+[node name="FrontUpperLeg_L_04" type="BoneAttachment3D" parent="RootNode/MaintenanceDrone/Skeleton3D" unique_id=1338838789]
 transform = Transform3D(0.36891076, -0.8812179, -0.29556656, -0.07351382, 0.2893368, -0.95440006, 0.92655283, 0.37381682, 0.04195775, -0.2267046, 0.06580206, 0.22079355)
 bone_name = "FrontUpperLeg.L_04"
 bone_idx = 5
 
-[node name="FrontUpperLegsLeft" type="Node3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D/FrontUpperLeg_L_04" unique_id=1586963938]
+[node name="FrontUpperLegsLeft" type="Node3D" parent="RootNode/MaintenanceDrone/Skeleton3D/FrontUpperLeg_L_04" unique_id=1586963938]
 transform = Transform3D(0.46924454, 0.00051516475, 0.88306826, -0.8748225, 0.13660966, 0.46478334, -0.1203962, -0.9906249, 0.06455402, 0.002555512, 0.009579316, -0.00025193766)
 
-[node name="FrontUpperLegsLeft_Palette05_0" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D/FrontUpperLeg_L_04/FrontUpperLegsLeft" unique_id=1489426176]
+[node name="FrontUpperLegsLeft_Palette05_0" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Skeleton3D/FrontUpperLeg_L_04/FrontUpperLegsLeft" unique_id=1489426176]
 mesh = SubResource("ArrayMesh_egt0q")
 
-[node name="Finger_L_013" type="BoneAttachment3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D" unique_id=1854685546]
+[node name="Finger_L_013" type="BoneAttachment3D" parent="RootNode/MaintenanceDrone/Skeleton3D" unique_id=1854685546]
 transform = Transform3D(0.7675224, 0.58624244, -0.25928533, -0.48194116, 0.79443616, 0.36959878, 0.4226601, -0.15871502, 0.89228237, -0.21022013, 0.29971504, 0.172088)
 bone_name = "Finger.L_013"
 bone_idx = 16
 
-[node name="ClawFingersLeft" type="Node3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D/Finger_L_013" unique_id=893217470]
+[node name="ClawFingersLeft" type="Node3D" parent="RootNode/MaintenanceDrone/Skeleton3D/Finger_L_013" unique_id=893217470]
 transform = Transform3D(0.97780085, -0.20952882, -0.0015304165, 0.20952901, 0.9778022, -5.714066e-08, 0.0014964563, -0.00032061088, 0.9999988, 0.00010496378, -0.00032614917, 0.0005736947)
 
-[node name="ClawFingersLeft_Palette05_0" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D/Finger_L_013/ClawFingersLeft" unique_id=714418872]
+[node name="ClawFingersLeft_Palette05_0" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Skeleton3D/Finger_L_013/ClawFingersLeft" unique_id=714418872]
 mesh = SubResource("ArrayMesh_5x771")
 
-[node name="Thumb_L_014" type="BoneAttachment3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D" unique_id=1784168474]
+[node name="Thumb_L_014" type="BoneAttachment3D" parent="RootNode/MaintenanceDrone/Skeleton3D" unique_id=1784168474]
 transform = Transform3D(0.7120079, 0.65251166, -0.25937024, -0.5510738, 0.74819237, 0.36949292, 0.43515742, -0.12014967, 0.89230144, -0.18884097, 0.24790558, 0.19985193)
 bone_name = "Thumb.L_014"
 bone_idx = 18
 
-[node name=" ClawThumbsLeft" type="Node3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D/Thumb_L_014" unique_id=801903291]
+[node name=" ClawThumbsLeft" type="Node3D" parent="RootNode/MaintenanceDrone/Skeleton3D/Thumb_L_014" unique_id=801903291]
 transform = Transform3D(0.95513916, -0.2961532, -0.001530416, 0.2961535, 0.9551404, -1.753375e-08, 0.0014617674, -0.00045322138, 0.9999987, -0.005047798, 0.0022729486, 0.00035881996)
 
-[node name=" ClawThumbsLeft_Palette05_0" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D/Thumb_L_014/ ClawThumbsLeft" unique_id=1190227451]
+[node name=" ClawThumbsLeft_Palette05_0" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Skeleton3D/Thumb_L_014/ ClawThumbsLeft" unique_id=1190227451]
 mesh = SubResource("ArrayMesh_b2qq2")
 
-[node name="BackLowerLeg_R_016" type="BoneAttachment3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D" unique_id=1257748319]
+[node name="BackLowerLeg_R_016" type="BoneAttachment3D" parent="RootNode/MaintenanceDrone/Skeleton3D" unique_id=1257748319]
 transform = Transform3D(-0.9259714, -0.023228988, -0.37687773, 0.37578744, 0.040798508, -0.92580706, 0.036881577, -0.9988969, -0.029049095, 0.42086408, -0.14881882, 0.3098668)
 bone_name = "BackLowerLeg.R_016"
 bone_idx = 21
 
-[node name="BackLowerLegsRight" type="Node3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D/BackLowerLeg_R_016" unique_id=1318508421]
+[node name="BackLowerLegsRight" type="Node3D" parent="RootNode/MaintenanceDrone/Skeleton3D/BackLowerLeg_R_016" unique_id=1318508421]
 transform = Transform3D(-0.9548213, 0.29615912, -0.02463438, 0.024366077, -0.004597427, -0.9996928, -0.29618135, -0.95512784, -0.0028265137, 0.001520127, 0.00715971, 0.0013160259)
 
-[node name="BackLowerLegsRight_Palette05_0" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D/BackLowerLeg_R_016/BackLowerLegsRight" unique_id=2100569480]
+[node name="BackLowerLegsRight_Palette05_0" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Skeleton3D/BackLowerLeg_R_016/BackLowerLegsRight" unique_id=2100569480]
 mesh = SubResource("ArrayMesh_sdiv6")
 
-[node name="BackUpperLeg_R_015" type="BoneAttachment3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D" unique_id=1745485893]
+[node name="BackUpperLeg_R_015" type="BoneAttachment3D" parent="RootNode/MaintenanceDrone/Skeleton3D" unique_id=1745485893]
 transform = Transform3D(0.41207618, 0.877293, -0.24606842, -0.037077844, -0.25369433, -0.9665734, -0.9103944, 0.4074256, -0.07201328, 0.2290663, -0.093355015, 0.2207935)
 bone_name = "BackUpperLeg.R_015"
 bone_idx = 20
 
-[node name="BackUpperLegsRight" type="Node3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D/BackUpperLeg_R_015" unique_id=1582117444]
+[node name="BackUpperLegsRight" type="Node3D" parent="RootNode/MaintenanceDrone/Skeleton3D/BackUpperLeg_R_015" unique_id=1582117444]
 transform = Transform3D(0.47221673, -0.000585698, -0.8814823, 0.8673861, -0.1778134, 0.4647835, -0.15701157, -0.98406404, -0.08345844, 0.003368795, 0.004563242, 0.0010565221)
 
-[node name="BackUpperLegsRight_Palette05_0" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D/BackUpperLeg_R_015/BackUpperLegsRight" unique_id=1162211278]
+[node name="BackUpperLegsRight_Palette05_0" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Skeleton3D/BackUpperLeg_R_015/BackUpperLegsRight" unique_id=1162211278]
 mesh = SubResource("ArrayMesh_8k1lv")
 
-[node name="FrontLowerLeg_R_018" type="BoneAttachment3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D" unique_id=1254056513]
+[node name="FrontLowerLeg_R_018" type="BoneAttachment3D" parent="RootNode/MaintenanceDrone/Skeleton3D" unique_id=1254056513]
 transform = Transform3D(-0.9972381, 0.06071665, -0.042776465, 0.053578198, 0.18922642, -0.98047054, -0.051436506, -0.98005456, -0.19195694, 0.41214627, 0.1463078, 0.30402195)
 bone_name = "FrontLowerLeg.R_018"
 bone_idx = 24
 
-[node name="FrontLowerLegsRight" type="Node3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D/FrontLowerLeg_R_018" unique_id=1797133758]
+[node name="FrontLowerLegsRight" type="Node3D" parent="RootNode/MaintenanceDrone/Skeleton3D/FrontLowerLeg_R_018" unique_id=1797133758]
 transform = Transform3D(-0.9548829, 0.2961604, -0.022093143, 0.024435766, 0.004210354, -0.9996928, -0.29597634, -0.9551291, -0.0112573, -0.0022161603, 0.006689936, 0.0022542924)
 
-[node name="FrontLowerLegsRight_Palette05_0" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D/FrontLowerLeg_R_018/FrontLowerLegsRight" unique_id=935321883]
+[node name="FrontLowerLegsRight_Palette05_0" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Skeleton3D/FrontLowerLeg_R_018/FrontLowerLegsRight" unique_id=935321883]
 mesh = SubResource("ArrayMesh_ju8pq")
 
-[node name="FrontUpperLeg_R_017" type="BoneAttachment3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D" unique_id=1840300604]
+[node name="FrontUpperLeg_R_017" type="BoneAttachment3D" parent="RootNode/MaintenanceDrone/Skeleton3D" unique_id=1840300604]
 transform = Transform3D(0.38055387, 0.8482193, 0.36837816, 0.07619159, 0.3682372, -0.92660445, -0.9216145, 0.3806904, 0.07550691, 0.22670464, 0.06580205, 0.22079355)
 bone_name = "FrontUpperLeg.R_017"
 bone_idx = 23
 
-[node name="FrontUpperLegsRight" type="Node3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D/FrontUpperLeg_R_017" unique_id=10112772]
+[node name="FrontUpperLegsRight" type="Node3D" parent="RootNode/MaintenanceDrone/Skeleton3D/FrontUpperLeg_R_017" unique_id=10112772]
 transform = Transform3D(0.46924475, -0.0005153348, -0.88306814, 0.8748224, 0.13660981, 0.4647835, 0.120396234, -0.9906248, 0.064554274, -0.0026336238, 0.007350266, -0.0002757702)
 
-[node name="FrontUpperLegsRight_Palette05_0" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D/FrontUpperLeg_R_017/FrontUpperLegsRight" unique_id=1657295708]
+[node name="FrontUpperLegsRight_Palette05_0" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Skeleton3D/FrontUpperLeg_R_017/FrontUpperLegsRight" unique_id=1657295708]
 mesh = SubResource("ArrayMesh_08rja")
 
-[node name="Finger_R_026" type="BoneAttachment3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D" unique_id=1667941793]
+[node name="Finger_R_026" type="BoneAttachment3D" parent="RootNode/MaintenanceDrone/Skeleton3D" unique_id=1667941793]
 transform = Transform3D(0.7675218, -0.5862426, 0.2592855, 0.48194155, 0.7944362, 0.3695984, -0.42266, -0.15871443, 0.8922825, 0.21022011, 0.2997151, 0.17208803)
 bone_name = "Finger.R_026"
 bone_idx = 34
 
-[node name="ClawFingersRight" type="Node3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D/Finger_R_026" unique_id=694945534]
+[node name="ClawFingersRight" type="Node3D" parent="RootNode/MaintenanceDrone/Skeleton3D/Finger_R_026" unique_id=694945534]
 transform = Transform3D(0.977801, 0.20952882, 0.0015304222, -0.20952903, 0.97780234, -4.9761097e-09, -0.0014964509, -0.000320663, 0.999999, -0.00010499358, -0.00032616407, 0.0005737245)
 
-[node name="ClawFingersRight_Palette05_0" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D/Finger_R_026/ClawFingersRight" unique_id=1566411774]
+[node name="ClawFingersRight_Palette05_0" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Skeleton3D/Finger_R_026/ClawFingersRight" unique_id=1566411774]
 mesh = SubResource("ArrayMesh_yjval")
 
-[node name="Thumb_R_027" type="BoneAttachment3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D" unique_id=489733797]
+[node name="Thumb_R_027" type="BoneAttachment3D" parent="RootNode/MaintenanceDrone/Skeleton3D" unique_id=489733797]
 transform = Transform3D(0.7120073, -0.65251184, 0.25937045, 0.55107427, 0.7481925, 0.36949253, -0.4351572, -0.12014909, 0.89230156, 0.18884099, 0.24790567, 0.19985193)
 bone_name = "Thumb.R_027"
 bone_idx = 36
 
-[node name=" ClawThumbsRight" type="Node3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D/Thumb_R_027" unique_id=1218564426]
+[node name=" ClawThumbsRight" type="Node3D" parent="RootNode/MaintenanceDrone/Skeleton3D/Thumb_R_027" unique_id=1218564426]
 transform = Transform3D(0.9551392, 0.29615322, 0.0015303851, -0.2961535, 0.95514053, -2.0449509e-08, -0.0014617386, -0.0004532095, 0.9999988, 0.0046744645, 0.0012759864, 0.0006951839)
 
-[node name=" ClawThumbsRight_Palette05_0" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D/Thumb_R_027/ ClawThumbsRight" unique_id=478067227]
+[node name=" ClawThumbsRight_Palette05_0" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Skeleton3D/Thumb_R_027/ ClawThumbsRight" unique_id=478067227]
 mesh = SubResource("ArrayMesh_xpsou")
 
-[node name="Hatch_028" type="BoneAttachment3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D" unique_id=441849581]
+[node name="Hatch_028" type="BoneAttachment3D" parent="RootNode/MaintenanceDrone/Skeleton3D" unique_id=441849581]
 transform = Transform3D(0.9999999, -4.148548e-10, -2.8440028e-12, 1.4522039e-10, 0.3564562, -0.93431187, 3.8861775e-10, 0.93431187, 0.3564562, -3.3153946e-10, 0.15711588, 0.19982408)
 bone_name = "Hatch_028"
 bone_idx = 38
 
-[node name="MouthHatch" type="Node3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D/Hatch_028" unique_id=484311487]
+[node name="MouthHatch" type="Node3D" parent="RootNode/MaintenanceDrone/Skeleton3D/Hatch_028" unique_id=484311487]
 transform = Transform3D(1, 6.705886e-10, -9.112762e-10, 6.123806e-10, 0.35645643, 0.9343122, 9.513689e-10, -0.9343122, 0.35645643, -8.1490725e-10, -0.00020869076, -0.0057407767)
 
-[node name="MouthHatch_Palette05_0" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D/Hatch_028/MouthHatch" unique_id=1204169296]
+[node name="MouthHatch_Palette05_0" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Skeleton3D/Hatch_028/MouthHatch" unique_id=1204169296]
 mesh = SubResource("ArrayMesh_4dk3x")
 
-[node name="Root_01" type="BoneAttachment3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D" unique_id=1083389828]
+[node name="Root_01" type="BoneAttachment3D" parent="RootNode/MaintenanceDrone/Skeleton3D" unique_id=1083389828]
 transform = Transform3D(0.9999999, 6.4825484e-10, 6.688342e-10, 6.688343e-10, -2.3841858e-07, -0.99999994, -6.482546e-10, 0.99999994, -2.3841858e-07, 0, 0, 0.18998896)
 bone_name = "Root_01"
 bone_idx = 1
 
-[node name="MainBody" type="Node3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D/Root_01" unique_id=2120082699]
+[node name="MainBody" type="Node3D" parent="RootNode/MaintenanceDrone/Skeleton3D/Root_01" unique_id=2120082699]
 transform = Transform3D(1, -4.8748905e-10, -9.385986e-10, 9.385986e-10, -1.1920929e-07, 0.99999994, -4.874892e-10, -0.99999994, -1.1920929e-07, -1.1641532e-10, 0.002525583, 0.049999997)
 
-[node name="MainBody_Palette05_0" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D/Root_01/MainBody" unique_id=1811447095]
+[node name="MainBody_Palette05_0" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Skeleton3D/Root_01/MainBody" unique_id=1811447095]
 mesh = SubResource("ArrayMesh_yff3k")
 
-[node name="LimbSocketsFrontLegs" type="Node3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D/Root_01/MainBody" unique_id=1031561959]
+[node name="LimbSocketsFrontLegs" type="Node3D" parent="RootNode/MaintenanceDrone/Skeleton3D/Root_01/MainBody" unique_id=1031561959]
 transform = Transform3D(1, -1.4551941e-11, -9.313226e-10, 1.4551943e-11, 0.99999994, 9.313226e-10, 9.313226e-10, -9.313225e-10, 1, 1.1641532e-10, 1.1175871e-08, 1.2805685e-09)
 
-[node name="LimbSocketsFrontLegs_Palette05_0" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D/Root_01/MainBody/LimbSocketsFrontLegs" unique_id=213991609]
+[node name="LimbSocketsFrontLegs_Palette05_0" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Skeleton3D/Root_01/MainBody/LimbSocketsFrontLegs" unique_id=213991609]
 mesh = SubResource("ArrayMesh_a75s3")
 
-[node name="EyeHoles" type="Node3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D/Root_01/MainBody" unique_id=1329138477]
+[node name="EyeHoles" type="Node3D" parent="RootNode/MaintenanceDrone/Skeleton3D/Root_01/MainBody" unique_id=1329138477]
 transform = Transform3D(1, -4.8748916e-10, -9.313226e-10, 4.8748916e-10, 1, 6.4848842e-18, 9.313226e-10, -6.938894e-18, 1, 1.1641532e-10, 3.7252903e-09, 1.3969839e-09)
 
-[node name="EyeHoles_Palette05_0" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D/Root_01/MainBody/EyeHoles" unique_id=1418592899]
+[node name="EyeHoles_Palette05_0" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Skeleton3D/Root_01/MainBody/EyeHoles" unique_id=1418592899]
 mesh = SubResource("ArrayMesh_lx216")
 
-[node name="LimbSocketsBackLegs" type="Node3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D/Root_01/MainBody" unique_id=1304724154]
+[node name="LimbSocketsBackLegs" type="Node3D" parent="RootNode/MaintenanceDrone/Skeleton3D/Root_01/MainBody" unique_id=1304724154]
 transform = Transform3D(1, -4.8748916e-10, -9.313226e-10, 4.8748916e-10, 1, 6.4848842e-18, 9.313226e-10, -6.938894e-18, 1, 1.1641532e-10, 3.7252903e-09, 1.3969839e-09)
 
-[node name="LimbSocketsBackLegs_Palette05_0" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D/Root_01/MainBody/LimbSocketsBackLegs" unique_id=961299942]
+[node name="LimbSocketsBackLegs_Palette05_0" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Skeleton3D/Root_01/MainBody/LimbSocketsBackLegs" unique_id=961299942]
 mesh = SubResource("ArrayMesh_e4gjs")
 
-[node name="LimbSocketsArms" type="Node3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D/Root_01/MainBody" unique_id=95469129]
+[node name="LimbSocketsArms" type="Node3D" parent="RootNode/MaintenanceDrone/Skeleton3D/Root_01/MainBody" unique_id=95469129]
 transform = Transform3D(1, -4.8748916e-10, -9.313226e-10, 4.8748916e-10, 1, 6.4848842e-18, 9.313226e-10, -6.938894e-18, 1, 1.1641532e-10, 3.7252903e-09, 1.3969839e-09)
 
-[node name="LimbSocketsArms_Palette05_0" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D/Root_01/MainBody/LimbSocketsArms" unique_id=1142984674]
+[node name="LimbSocketsArms_Palette05_0" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Skeleton3D/Root_01/MainBody/LimbSocketsArms" unique_id=1142984674]
 mesh = SubResource("ArrayMesh_5gf20")
 
-[node name="BatteryDisplay" type="Node3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D/Root_01/MainBody" unique_id=257879717]
+[node name="BatteryDisplay" type="Node3D" parent="RootNode/MaintenanceDrone/Skeleton3D/Root_01/MainBody" unique_id=257879717]
 transform = Transform3D(1, -4.8748916e-10, -9.313226e-10, 4.8748916e-10, 1, 6.4848842e-18, 9.313226e-10, -6.938894e-18, 1, 1.1641532e-10, 3.7252903e-09, 1.3969839e-09)
 
-[node name="0" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D/Root_01/MainBody/BatteryDisplay" unique_id=1944214055]
+[node name="0" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Skeleton3D/Root_01/MainBody/BatteryDisplay" unique_id=1944214055]
 mesh = SubResource("ArrayMesh_vhuio")
 blend_shapes/morph_0 = 0.0
 
-[node name="1" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D/Root_01/MainBody/BatteryDisplay" unique_id=1119982735]
+[node name="1" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Skeleton3D/Root_01/MainBody/BatteryDisplay" unique_id=1119982735]
 mesh = SubResource("ArrayMesh_err5w")
 blend_shapes/morph_0 = 0.0
 
-[node name="Display Stripes" type="Node3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D/Root_01/MainBody/BatteryDisplay" unique_id=891845324]
+[node name="Display Stripes" type="Node3D" parent="RootNode/MaintenanceDrone/Skeleton3D/Root_01/MainBody/BatteryDisplay" unique_id=891845324]
 transform = Transform3D(1, -4.8748916e-10, -9.313226e-10, 4.8748916e-10, 1, 3.0154373e-18, 9.313226e-10, -3.469447e-18, 1, 6.9849193e-10, -0.14727506, 0.1303725)
 
-[node name="Display Stripes_Palette05_0" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D/Root_01/MainBody/BatteryDisplay/Display Stripes" unique_id=2048493597]
+[node name="Display Stripes_Palette05_0" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Skeleton3D/Root_01/MainBody/BatteryDisplay/Display Stripes" unique_id=2048493597]
 mesh = SubResource("ArrayMesh_4g6vg")
 
-[node name="Object_22" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D" unique_id=1513473722]
+[node name="Object_22" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Skeleton3D" unique_id=1513473722]
 mesh = SubResource("ArrayMesh_ufjgn")
 skin = SubResource("Skin_5tg1p")
 skeleton = NodePath("..")
 
-[node name="Object_23" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D" unique_id=1670041465]
+[node name="Object_23" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Skeleton3D" unique_id=1670041465]
 mesh = SubResource("ArrayMesh_i040k")
 skin = SubResource("Skin_5tg1p")
 skeleton = NodePath("..")
 
-[node name="Object_25" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D" unique_id=164403699]
+[node name="Object_25" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Skeleton3D" unique_id=164403699]
 mesh = SubResource("ArrayMesh_8vrt2")
 skin = SubResource("Skin_5tg1p")
 skeleton = NodePath("..")
 
-[node name="Object_127" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D" unique_id=948655577]
+[node name="Object_127" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Skeleton3D" unique_id=948655577]
 mesh = SubResource("ArrayMesh_annkj")
 skin = SubResource("Skin_5tg1p")
 skeleton = NodePath("..")
 
-[node name="Object_129" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D" unique_id=1730070337]
+[node name="Object_129" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Skeleton3D" unique_id=1730070337]
 mesh = SubResource("ArrayMesh_2v8qv")
 skin = SubResource("Skin_5tg1p")
 skeleton = NodePath("..")
 
-[node name="Object_130" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D" unique_id=1108829956]
+[node name="Object_130" type="MeshInstance3D" parent="RootNode/MaintenanceDrone/Skeleton3D" unique_id=1108829956]
 mesh = SubResource("ArrayMesh_ifnkb")
 skin = SubResource("Skin_5tg1p")
 skeleton = NodePath("..")
 
-[node name="TwoBoneIK3D" type="TwoBoneIK3D" parent="RootNode/MaintenanceDrone/Object_19/Skeleton3D" unique_id=1192803654]
+[node name="TwoBoneIK3D" type="TwoBoneIK3D" parent="RootNode/MaintenanceDrone/Skeleton3D" unique_id=1192803654]
 setting_count = 4
-settings/0/target_node = NodePath("../../../../../IKTargetBL")
-settings/0/pole_node = NodePath("../../../../../LegBLPole")
+settings/0/target_node = NodePath("../../../../IKTargetBL")
+settings/0/pole_node = NodePath("../../../../LegBLPole")
 settings/0/root_bone_name = "BackUpperLeg.L_02"
 settings/0/root_bone = 2
 settings/0/middle_bone_name = "BackLowerLeg.L_03"
@@ -1676,8 +1682,8 @@ settings/0/end_bone_name = "BackLowerLeg.L_end_038"
 settings/0/end_bone = 4
 settings/0/use_virtual_end = false
 settings/0/extend_end_bone = false
-settings/1/target_node = NodePath("../../../../../IKTargetFR")
-settings/1/pole_node = NodePath("../../../../../LegFRPole")
+settings/1/target_node = NodePath("../../../../IKTargetFR")
+settings/1/pole_node = NodePath("../../../../LegFRPole")
 settings/1/root_bone_name = "FrontUpperLeg.R_017"
 settings/1/root_bone = 23
 settings/1/middle_bone_name = "FrontLowerLeg.R_018"
@@ -1687,8 +1693,8 @@ settings/1/end_bone_name = "FrontLowerLeg.R_end_044"
 settings/1/end_bone = 25
 settings/1/use_virtual_end = false
 settings/1/extend_end_bone = false
-settings/2/target_node = NodePath("../../../../../IKTargetFL")
-settings/2/pole_node = NodePath("../../../../../LegFLPole")
+settings/2/target_node = NodePath("../../../../IKTargetFL")
+settings/2/pole_node = NodePath("../../../../LegFLPole")
 settings/2/root_bone_name = "FrontUpperLeg.L_04"
 settings/2/root_bone = 5
 settings/2/middle_bone_name = "FrontLowerLeg.L_05"
@@ -1698,8 +1704,8 @@ settings/2/end_bone_name = "FrontLowerLeg.L_end_039"
 settings/2/end_bone = 7
 settings/2/use_virtual_end = false
 settings/2/extend_end_bone = false
-settings/3/target_node = NodePath("../../../../../IKTargetBR")
-settings/3/pole_node = NodePath("../../../../../LegBRPole")
+settings/3/target_node = NodePath("../../../../IKTargetBR")
+settings/3/pole_node = NodePath("../../../../LegBRPole")
 settings/3/root_bone_name = "BackUpperLeg.R_015"
 settings/3/root_bone = 20
 settings/3/middle_bone_name = "BackLowerLeg.R_016"
@@ -1742,6 +1748,3 @@ parent = NodePath("..")
 [node name="IKTargetBR" parent="." unique_id=576831903 node_paths=PackedStringArray("parent") instance=ExtResource("3_o0pgy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.41365826, 0, 0.13616276)
 parent = NodePath("..")
-
-[node name="Camera3D" type="Camera3D" parent="." unique_id=68057560]
-transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 2, 2)
