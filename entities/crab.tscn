@@ -1008,6 +1008,7 @@ blend_shape_mode = 0
 radius = 0.25
 
 [node name="Crab" type="CharacterBody3D" unique_id=102575900]
+collision_layer = 2
 script = ExtResource("1_iievt")
 
 [node name="RootNode" type="Node3D" parent="." unique_id=2033871770]
@@ -1445,7 +1446,7 @@ bones/59/rotation = Quaternion(-1.2924697e-26, -2.1684043e-19, -3.3087225e-24, 1
 bones/59/scale = Vector3(0, 0, 1)
 
 [node name="BackLowerLeg_L_03" type="BoneAttachment3D" parent="RootNode/MaintenanceDrone/Skeleton3D" unique_id=882387551]
-transform = Transform3D(-0.89270055, -0.13816532, 0.4289484, -0.421162, -0.08287954, -0.90319073, 0.16034098, -0.9869348, 0.015796669, -0.4183514, -0.16177368, 0.306156)
+transform = Transform3D(-0.92533886, 0.043277066, 0.37666464, -0.3747204, 0.046906043, -0.92595047, -0.057740092, -0.9979611, -0.027187195, -0.42103168, -0.14870507, 0.3095764)
 bone_name = "BackLowerLeg.L_03"
 bone_idx = 3
 
@@ -1456,7 +1457,7 @@ transform = Transform3D(-0.95482117, -0.29615906, 0.024634494, -0.024366193, -0.
 mesh = SubResource("ArrayMesh_ywj6a")
 
 [node name="BackUpperLeg_L_02" type="BoneAttachment3D" parent="RootNode/MaintenanceDrone/Skeleton3D" unique_id=1860463576]
-transform = Transform3D(0.40085036, -0.8657997, 0.2995167, 0.033290807, -0.31295067, -0.9491858, 0.9155385, 0.39045274, -0.09662314, -0.22906627, -0.09335499, 0.22079349)
+transform = Transform3D(0.41076112, -0.8780594, 0.24553539, 0.03667245, -0.2531741, -0.9667254, 0.91100526, 0.40609774, -0.071793474, -0.22906627, -0.09335499, 0.22079349)
 bone_name = "BackUpperLeg.L_02"
 bone_idx = 2
 
@@ -1732,19 +1733,27 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, 0.3, -0.08)
 [node name="LegBRPole" type="Marker3D" parent="." unique_id=259819101]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, 0.3, 0.11)
 
-[node name="IKTargetFL" parent="." unique_id=1917157621 node_paths=PackedStringArray("parent") instance=ExtResource("3_o0pgy")]
+[node name="IKTargetFL" parent="." unique_id=1917157621 node_paths=PackedStringArray("parent", "neighbour", "diagonal") instance=ExtResource("3_o0pgy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.47661904, 1.1920929e-07, -0.16691852)
 parent = NodePath("..")
 debug = true
+neighbour = NodePath("../IKTargetBL")
+diagonal = NodePath("../IKTargetBR")
 
-[node name="IKTargetBL" parent="." unique_id=264201569 node_paths=PackedStringArray("parent") instance=ExtResource("3_o0pgy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4612116, 0, 0.18748358)
+[node name="IKTargetBL" parent="." unique_id=264201569 node_paths=PackedStringArray("parent", "neighbour", "diagonal") instance=ExtResource("3_o0pgy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.40760675, 0, 0.13415435)
 parent = NodePath("..")
+neighbour = NodePath("../IKTargetFL")
+diagonal = NodePath("../IKTargetFR")
 
-[node name="IKTargetFR" parent="." unique_id=534385424 node_paths=PackedStringArray("parent") instance=ExtResource("3_o0pgy")]
+[node name="IKTargetFR" parent="." unique_id=534385424 node_paths=PackedStringArray("parent", "neighbour", "diagonal") instance=ExtResource("3_o0pgy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.43098122, 0, -0.20500767)
 parent = NodePath("..")
+neighbour = NodePath("../IKTargetBR")
+diagonal = NodePath("../IKTargetBL")
 
-[node name="IKTargetBR" parent="." unique_id=576831903 node_paths=PackedStringArray("parent") instance=ExtResource("3_o0pgy")]
+[node name="IKTargetBR" parent="." unique_id=576831903 node_paths=PackedStringArray("parent", "neighbour", "diagonal") instance=ExtResource("3_o0pgy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.41365826, 0, 0.13616276)
 parent = NodePath("..")
+neighbour = NodePath("../IKTargetFR")
+diagonal = NodePath("../IKTargetFL")

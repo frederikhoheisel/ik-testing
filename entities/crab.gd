@@ -8,7 +8,7 @@ const JUMP_VELOCITY = 4.5
 @onready var maintenance_drone: Node3D = $RootNode/MaintenanceDrone
 
 
-func _physics_process(delta: float) -> void:
+func _process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -20,7 +20,8 @@ func _physics_process(delta: float) -> void:
 	var input_dir := Input.get_vector("left", "right", "forward", "backward")
 	var direction := (transform.basis * Vector3(input_dir.x, 0.0, input_dir.y)).normalized()
 	if direction:
-		self.velocity = direction * SPEED
+		self.velocity.x = direction.x * SPEED
+		self.velocity.z = direction.z * SPEED
 	else:
 		self.velocity.x = move_toward(velocity.x, 0, SPEED)
 		self.velocity.z = move_toward(velocity.z, 0, SPEED)
